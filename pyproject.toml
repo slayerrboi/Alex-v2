@@ -1,0 +1,32 @@
+[project]
+name = "alex-v2"
+version = "0.1.0"
+description = "Production-ready Telegram AI assistant"
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.10,<4",
+    "aiohttp>=3.9,<4",
+    "aiosqlite>=0.20,<1",
+    "asyncpg>=0.29,<1",
+    "SQLAlchemy>=2.0,<3",
+    "alembic>=1.13,<2",
+    "pydantic-settings>=2.3,<3",
+    "python-dotenv>=1.0,<2",
+    "structlog>=24.1,<25",
+    "PyPDF2>=3.0,<4",
+    "python-docx>=1.1,<2",
+    "Pillow>=10.4,<11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2,<9", "pytest-asyncio>=0.23,<1", "ruff>=0.5,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
